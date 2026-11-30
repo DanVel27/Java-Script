@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS-HTML</title>
+</head>
+<body>
+    <h1>Взаємодія JavaScript з елементами HTML</h1>
+    <input type="number" id="num1"/>
+    <input type="number" id="num2"/>
+    <button onclick="sum()">+</button>
+    <button onclick="riz()">-</button>
+    <button onclick="dob()">*</button>
+    <button onclick="dil()">/</button>
+    <button onclick="step()">**</button>
+    <span id="result"></span>
+    <p>
+        Найпростіший спосіб взаємодіяти з елементом - це задати 
+        йому атрибут "id". При  цьому звернення до цього елемента
+        буде аналогічним як до змінної з тим же іменем.
+    </p>
+    <script>
+        // функції - шменовані скрипти - можливість виконати
+        // блок коду за іменем
+        function sum() {
+            var x = Number(num1.value); // num1 - id першого блоку
+            var y = Number(num2.value);
+            result.innerText = `${x} + ${y} = ${x + y}`;
+        }
+        function riz() {
+            var x = Number(num1.value); // num1 - id першого блоку
+            var y = Number(num2.value);
+            result.innerText = `${x} - ${y} = ${x - y}`;
+        }
+        function dob() {
+            var x = Number(num1.value); // num1 - id першого блоку
+            var y = Number(num2.value);
+            result.innerText = `${x} * ${y} = ${x * y}`;
+        }
+        function dil() {
+            var x = Number(num1.value); // num1 - id першого блоку
+            var y = Number(num2.value);
+            result.innerText = `${x} / ${y} = ${x / y}`;
+        }
+        function step() {
+            var x = Number(num1.value); // num1 - id першого блоку
+            var y = Number(num2.value);
+            result.innerText = `${x} ** ${y} = ${x ** y}`;
+        }
+        /* 
+        інженерний (експоненційний) формат чисел
+        1.23E3
+        мантиса - цифри числа, записані так, що кома бул після
+        першої цифри
+        експонента - ступинь числа 10 на яку слід домножити
+        мантису
+        1.23E3 = 1.23 * 10**3 = 1230
+        1.23E-3 = 1.23 *10**-3 = 0.00123
+        100000000 - 1e8
+        */
+    </script>
+</body>
+</html>
