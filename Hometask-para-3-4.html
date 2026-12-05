@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hometask</title>
+</head>
+<body>
+    <h2>Калькулятор</h2>
+    <input type="number" id="num1"/>
+    <input type="number" id="num2"/>
+
+    <button onclick="calculate()">Обчислити</button>
+    <h3>Результат:</h3>
+    <span id="result"></span>
+
+    <script>
+        function calculate() {
+            var x = Number(num1.value);
+            var y = Number(num2.value);
+
+            result.innerText = `   
+                ${x} + ${y} = ${x + y} 
+                ${x} - ${y} = ${x - y}
+                ${x} * ${y} = ${x * y} 
+                ${x} / ${y} = ${x / y} 
+                ${x} ** ${y} = ${x ** y}`;
+        }
+    </script>
+</body>
+</html>
