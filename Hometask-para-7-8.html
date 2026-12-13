@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hometask para 7-8</title>
+</head>
+<body>
+    <h1>Таблиця множення</h1>
+
+    <h2>Введіть число</h2>
+    <input type="number" id="number" />
+
+    <button onclick="createTable()">Створити таблицю</button>
+    <div id="result"></div>
+
+    <script>
+        function createTable() {
+            const number = document.getElementById("number").value;
+            const result = document.getElementById("result");
+
+            let table = "<h2>Таблиця множення на " + number + ":</h2>";
+            for (let i = 1; i <= 10; i++) {
+                table += number + " * " + i + " = " + (number * i) + "<br>";
+            }
+            result.innerHTML = table;
+        }
+    </script>
+</body>
+</html>
