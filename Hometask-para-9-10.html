@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hometask para 9-10</title>
+</head>
+<body>
+    <h1>Розрахунок швидкості вентилятора</h1>
+    <button onclick="checkUp()">Розрахунок</button>
+
+    <script>
+        function checkUp() {
+            const t = Number(
+                prompt('Введіть температуру процесора')
+            );
+            if(t <= 0){
+                alert("🥶🥶🥶🥶🥶🥶🥶");
+            }
+            else if(t < 50.0) {
+                alert("Охолодження не потрібне");
+            }
+            else if(t < 65.0) {
+                alert("Тихе охолодження");
+            }
+            else if(t < 75.0) {
+                alert("Середнє охолодження");
+            }
+            else if(t < 90.0) {
+                alert("Інтенсивне охолодження");
+            }
+            else if(t >= 200) {
+                alert("🔥🔥🔥🔥🔥🔥🔥");
+            }
+            else if(t >= 90.0) {
+                alert("Вимикання від живлення");
+            }
+        }
+    </script>
+</body>
+</html>
