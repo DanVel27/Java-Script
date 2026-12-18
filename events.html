@@ -43,30 +43,66 @@
     <div 
         style="width:100px;height:100px;border: 1px solid black;"
         id="block3">Не наводься на мене</div>
-    <div style="width:900px;height:500px;border: 1px solid black;">
-        <div
-            style="margin:100px 0 0 100px;width:50px;height:50px;border-radius:50%;background-color: blue;"
-            id="block4"></div>
+    
+
+    <span id="score" style="font-size: 30px;">
+        Влучень залишилось: 20
+    </span>
+
+    <div id="game"
+         style="position: relative; width: 900px; height: 500px; border: 1px solid black;">
+
+        <div id="block4"
+             style="position: absolute; width: 50px; height: 50px;
+                    border-radius: 50%; background-color: blue;">
+        </div>
+
     </div>
+
     <script>
         let interval = 2000;
-        
-        block4.onclick = function() {
-            alert("+1");
-            interval -= 100;
-        };
+        const initialInterval = 2000;
+        const step = 100;
 
-        function move() {
-                let x = Math.round( Math.random() * 850 );
-                let y = Math.round( Math.random() * 450 );
-                block4.style.margin = `${y}px 0 0 ${x}px`;
-                setTimeout(move, interval);
-        };
+        const ball = document.getElementById("block4");
+        const game = document.getElementById("game");
+        const score = document.getElementById("score");
 
-        if(interval <= 0){
-            alert("Ви виграли")
+        let moveTimer;
+
+        function updateScore() {
+            let hitsLeft = interval / step;
+
+            score.innerHTML = "Влучень залишилось: " + hitsLeft;
+
+            score.style.fontSize = (30 + (20 - hitsLeft) * 2) + "px";
         }
 
+        function move() {
+            let x = Math.round(Math.random() * (game.clientWidth - ball.offsetWidth));
+            let y = Math.round(Math.random() * (game.clientHeight - ball.offsetHeight));
+
+            ball.style.left = x + "px";
+            ball.style.top = y + "px";
+
+            moveTimer = setTimeout(move, interval);
+        }
+
+        ball.onclick = function() {
+            interval -= step;
+
+            if (interval <= 0) {
+                alert("Ви виграли!");
+                interval = initialInterval;
+            }
+
+            updateScore();
+
+            clearTimeout(moveTimer);
+            move();
+        };
+
+        updateScore();
         move();
 
         block2.onmouseenter = function() {
