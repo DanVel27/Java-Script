@@ -1,0 +1,23 @@
+#field {
+    border: 2px solid green;
+    background-color: greenyellow;
+    width: 1000px;
+    height: 500px;
+}
+#gates {
+    border: 2px solid gray;
+    background-color: snow;
+    width: 100px;
+    height: 40px;
+    margin-top: 10px;
+    margin-left: 450px;
+}
+#ball {
+    border: 2px solid blue;
+    border-radius: 50%;
+    background-color: steelblue;
+    width: 40px;
+    height: 40px;
+    margin-top: 400px;
+    margin-left: 480px;
+}
