@@ -1,5 +1,6 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="uk">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,12 +8,28 @@
     <link rel="stylesheet" href="events2.css" />
 </head>
 <body>
-    <h1>Події, частина 2</h1>
-    
+    <h1>Гра «Влуч у ворота»</h1>
+
     <div id="field">
         <div id="gates"></div>
         <div id="ball"></div>
     </div>
+
+    <h2>Статистика спроб</h2>
+
+    <div id="stats">
+        <p id="totalStats">Усього спроб: 0 | Влучань: 0 | Промахів: 0</p>
+
+        <p id="weakStats">
+            Слабкий удар: 0 спроб, 0 влучань, 0 промахів
+        </p>
+
+        <p id="strongStats">
+            Сильний удар: 0 спроб, 0 влучань, 0 промахів
+        </p>
+    </div>
+
+    <p id="result">Пробіл — слабкий удар, Enter — сильний удар</p>
 
     <script src="events2.js"></script>
 </body>

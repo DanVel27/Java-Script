@@ -4,6 +4,7 @@
     width: 1000px;
     height: 500px;
 }
+
 #gates {
     border: 2px solid gray;
     background-color: snow;
@@ -12,6 +13,7 @@
     margin-top: 10px;
     margin-left: 450px;
 }
+
 #ball {
     border: 2px solid blue;
     border-radius: 50%;
@@ -20,4 +22,27 @@
     height: 40px;
     margin-top: 400px;
     margin-left: 480px;
+}
+
+#stats {
+    border: 2px solid gray;
+    background-color: #f0f0f0;
+    width: 600px;
+    padding: 10px;
+    margin-top: 15px;
+}
+
+#stats p {
+    font-size: 18px;
+    margin: 10px;
+}
+
+#result {
+    font-size: 20px;
+    font-weight: bold;
+    color: blue;
+}
+
+h2 {
+    margin-bottom: 5px;
 }
