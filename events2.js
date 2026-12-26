@@ -34,12 +34,12 @@ function moveGates() {
     }
 
     gate.style['margin-left'] = gatesLeft + 'px';
-
+    gate.style['margin-top'] = Math.sqrt(Math.abs(gatesLeft - 400)) * 5 + 10 + 'px';
+    updateGatesMetrics();
     setTimeout(moveGates, 20);
 }
 
 
-// Статистика ударів
 let stats = {
     weak: {
         hits: 0,
@@ -52,7 +52,6 @@ let stats = {
 };
 
 
-// Оновлення статистики на сторінці
 function updateStats() {
     const weak = stats.weak;
     const strong = stats.strong;
@@ -75,7 +74,6 @@ function updateStats() {
 }
 
 
-// Обробка натискання клавіш
 document.addEventListener('keydown', function(e) {
 
     if (isBallMoving) {
@@ -107,7 +105,6 @@ let currentPower = 'weak';
 let isBallMoving = false;
 
 
-// Початок удару
 function startBall() {
     isBallMoving = true;
 
@@ -124,7 +121,6 @@ function startBall() {
 }
 
 
-// Рух м'яча
 function moveBall() {
     const ball = document.getElementById('ball');
 
@@ -140,7 +136,6 @@ function moveBall() {
         // Перевірка влучання у ворота
         if (gatesLeft < 500 && gatesLeft > 400) {
 
-            // Зараховуємо влучання
             stats[currentPower].hits++;
 
             document.getElementById('result').textContent =
@@ -149,17 +144,14 @@ function moveBall() {
         }
         else {
 
-            // Зараховуємо промах
             stats[currentPower].misses++;
 
             document.getElementById('result').textContent =
                 'Промах! Спробуйте ще раз.';
         }
 
-        // Оновлюємо статистику
         updateStats();
 
-        // Повертаємо м'яч на початкову позицію
         ballTop = 400;
         ball.style['margin-top'] = ballTop + 'px';
 
@@ -170,4 +162,37 @@ function moveBall() {
 
         setTimeout(moveBall, 20);
     }
+}
+
+function updateGatesMetrics() {
+    const gate = document.getElementById('gates');
+
+    const output = document.getElementById('gatesMetricsValues');
+
+    if (!gate || !output) {
+        return;
+    }
+
+    const rect = gate.getBoundingClientRect();
+
+    output.textContent =
+        `clientWidth = ${gate.clientWidth}\n` +
+        `clientHeight = ${gate.clientHeight}\n` +
+        `clientLeft = ${gate.clientLeft}\n` +
+        `clientTop = ${gate.clientTop}\n` +
+
+        `offsetWidth = ${gate.offsetWidth}\n` +
+        `offsetHeight = ${gate.offsetHeight}\n` +
+        `offsetLeft = ${gate.offsetLeft}\n` +
+        `offsetTop = ${gate.offsetTop}\n` +
+
+        `scrollWidth = ${gate.scrollWidth}\n` +
+        `scrollHeight = ${gate.scrollHeight}\n` +
+        `scrollLeft = ${gate.scrollLeft}\n` +
+        `scrollTop = ${gate.scrollTop}\n` +
+
+        `rect.x = ${rect.x.toFixed(2)}\n` +
+        `rect.y = ${rect.y.toFixed(2)}\n` +
+        `rect.width = ${rect.width.toFixed(2)}\n` +
+        `rect.height = ${rect.height.toFixed(2)}`;
 }

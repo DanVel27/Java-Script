@@ -46,3 +46,16 @@
 h2 {
     margin-bottom: 5px;
 }
+#gatesMetrics {
+    border: 2px solid gray;
+    background-color: #f0f0f0;
+    width: 600px;
+    padding: 10px;
+    margin-top: 105px;
+}
+
+#gatesMetricsValues {
+    font-size: 16px;
+    line-height: 1.6;
+    font-family: monospace;
+}
